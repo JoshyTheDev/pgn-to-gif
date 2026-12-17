@@ -9,6 +9,12 @@ fonts, and toggle move animations. Select **Make GIF**, then **Download GIF**. E
 The board shows White at the bottom. PGN clock comments and available Chess.com
 player portraits are included in the replay and GIF.
 
+![Animated replay of the Opera Game, moves 13–17](assets/opera-game.gif)
+
+The final five moves of the **Opera Game**, Paul Morphy vs. the Duke of
+Brunswick and Count Isouard, Paris, 1858. The clip starts with 13. Rxd7 and
+ends with 17. Rd8#. [Game score](https://www.chesscenter.net/files/NotationANOperaHse.pdf#page=2)
+
 ## Run locally
 
 Serve the project over HTTP. There is no build step.
