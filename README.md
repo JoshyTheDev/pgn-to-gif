@@ -2,9 +2,9 @@
 
 [Open PGN to GIF](https://joshythedev.github.io/pgn-to-gif/)
 
-Paste a PGN or a public Chess.com live or daily game URL. Use the replay controls
-or position slider to review the game. Choose board colours, a player label
-font, and optional move animation. Select **Make GIF**, then **Download GIF**.
+Paste a PGN, Chess.com live or daily game URL. You can use the replay controls
+or position slider to review the game. Choose different board colours, player label
+fonts, and toggle move animations. Select **Make GIF**, then **Download GIF**. Easy peezy!
 
 The board shows White at the bottom. PGN clock comments and available Chess.com
 player portraits are included in the replay and GIF.
@@ -17,18 +17,18 @@ Serve the project over HTTP. There is no build step.
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. An internet connection is required to load the
+Open <http://localhost:8000>. An internet connection is needed to load the required
 chess and GIF libraries from jsDelivr. PGN parsing and GIF encoding run in the
 browser. Game and player lookups go to Chess.com and may also go through Jina
 Reader or AllOrigins. If an import fails, use **Share → PGN** on Chess.com and
 paste the PGN directly.
 
-PGN to GIF is an independent project and is not affiliated with Chess.com.
+**PGN to GIF is not affiliated with Chess.com.**
 
 For GitHub Pages, select GitHub Actions as the source. The included workflow
 publishes the site on pushes to `main` and can also be run manually.
 
-## Third-party software and artwork
+### Third-party software and artwork
 
 - [chess.js 1.4.0](https://github.com/jhlywa/chess.js/blob/v1.4.0/LICENSE) uses the BSD 2-Clause licence.
 - [gif.js 0.2.0](https://github.com/jnordberg/gif.js/blob/55bdbfea897753787fd2f4efc62f144371351522/README.md#license) uses the MIT licence. Its worker includes [Anthony Dekker’s NeuQuant](https://github.com/jnordberg/gif.js/blob/55bdbfea897753787fd2f4efc62f144371351522/src/TypedNeuQuant.js), which has a separate copyright notice.
