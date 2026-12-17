@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PGN to GIF</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div><h1>PGN to GIF</h1><p>Replay a chess game and export it as a GIF</p></div>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Switch to dark theme">
+        <svg id="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+        <svg id="sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+    </header>
+    <hr>
+    <div class="layout">
+      <section class="content" aria-label="Chess replay">
+        <h2>Game</h2>
+        <textarea id="pgn" placeholder="Paste PGN or Chess.com URL" aria-label="Paste PGN or Chess.com URL"></textarea>
+        <p id="status" role="status">Paste to load</p>
+        <div id="boardArea" class="board-area">
+          <p id="moveLabel" class="move-label">Starting position</p>
+          <div class="player player-black">
+            <img id="avatarBlack" alt="" hidden><span id="initialBlack" class="initial">B</span>
+            <b id="nameBlack">Black</b><time id="clockBlack" hidden></time>
+          </div>
+          <canvas id="board" width="560" height="560" aria-label="Chess board, White at the bottom"></canvas>
+          <div class="player player-white">
+            <img id="avatarWhite" alt="" hidden><span id="initialWhite" class="initial">W</span>
+            <b id="nameWhite">White</b><time id="clockWhite" hidden></time>
+          </div>
+          <div class="controls">
+            <button id="first" type="button" disabled>Start</button>
+            <button id="prev" type="button" disabled>Previous</button>
+            <button id="play" type="button" disabled>Play</button>
+            <button id="next" type="button" disabled>Next</button>
+            <button id="last" type="button" disabled>End</button>
+          </div>
+          <input id="seek" type="range" min="0" max="0" value="0" disabled aria-label="Game position">
+          <button id="export" type="button" disabled>Make GIF</button>
+          <p><a id="download" download="chess-game.gif" hidden>Download GIF</a></p>
+          <img id="preview" alt="Generated chess GIF" hidden>
+        </div>
+      </section>
+      <aside class="settings" aria-label="Display settings">
+        <h2>Display</h2>
+        <section>
+          <h3>Board</h3>
+          <div id="boardThemes" class="theme-list"></div>
+        </section>
+        <section>
+          <h3>Animation</h3>
+          <label class="animation-toggle"><input id="moveAnimation" type="checkbox">Animate moves</label>
+        </section>
+        <section>
+          <h3>Pieces</h3>
+          <div id="piecePacks" class="piece-list"></div>
+        </section>
+        <section>
+          <h3>Board font</h3>
+          <select id="fontSelect" aria-label="Board font"></select>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
